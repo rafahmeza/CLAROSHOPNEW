@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <title>Claroshop App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            height: 100vh;
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+        }
+        
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            position: relative;
+        }
+        
+        /* Header */
+        .app-header {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: #E60000;
+        }
+        
+        .btn-ingresar {
+            background: #E60000;
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        /* Content Area */
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-top: 65px;
+            padding-bottom: 70px;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Screens */
+        .screen {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.3s;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Home Screen - Banners */
+        .banner {
+            background: #f0f0f0;
+            border-radius: 10px;
+            padding: 60px 20px;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .banner1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .banner2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+        .banner3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; }
+        
+        /* Menu Screen */
+        .menu-list {
+            list-style: none;
+        }
+        
+        .menu-item {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 16px;
+            color: #333;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .menu-item:hover {
+            background: #f5f5f5;
+        }
+        
+        .menu-item:after {
+            content: '›';
+            color: #999;
+            font-size: 20px;
+        }
+        
+        /* Pedidos Screen */
+        .pedido-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .pedido-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .pedido-numero {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .pedido-status {
+            color: #4CAF50;
+            font-size: 14px;
+        }
+        
+        .pedido-fecha {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Credito Screen */
+        .credito-options {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .credito-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .credito-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .credito-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .credito-title {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .credito-desc {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .saldo-display {
+            background: #f8f8f8;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .saldo-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .saldo-amount {
+            font-size: 36px;
+            font-weight: 600;
+            color: #E60000;
+        }
+        
+        .btn-pagar {
+            background: #E60000;
+            color: white;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        /* T1 Screen */
+        .t1-hero {
+            background: linear-gradient(135deg, #E60000 0%, #FF6B35 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .t1-hero h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .t1-hero p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .t1-features {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .t1-feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .t1-feature-icon {
+            width: 50px;
+            height: 50px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .t1-feature-content h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .t1-feature-content p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #666;
+            text-decoration: none;
+            position: relative;
+        }
+        
+        .nav-item.active {
+            color: #E60000;
+        }
+        
+        .nav-item:active {
+            transform: scale(0.95);
+        }
+        
+        .nav-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+        
+        .nav-label {
+            font-size: 11px;
+        }
+        
+        /* Modal for login */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 350px;
+            animation: slideUp 0.3s;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .btn-login {
+            background: #E60000;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .btn-close {
+            background: #f0f0f0;
+            color: #666;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        /* Responsive for larger screens */
+        @media (min-width: 481px) {
+            .app-container {
+                border-left: 1px solid #e0e0e0;
+                border-right: 1px solid #e0e0e0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">Claroshop</div>
+            <button class="btn-ingresar" onclick="showLoginModal()">Ingresar</button>
+        </header>
+        
+        <!-- Content -->
+        <div class="app-content">
+            <!-- Home Screen -->
+            <div id="screen-inicio" class="screen active">
+                <div class="banner banner1">
+                    <h3>Ofertas Especiales</h3>
+                    <p>Hasta 50% de descuento</p>
+                </div>
+                <div class="banner banner2">
+                    <h3>Nuevos Productos</h3>
+                    <p>Descubre lo último</p>
+                </div>
+                <div class="banner banner3">
+                    <h3>Envío Gratis</h3>
+                    <p>En compras mayores a $500</p>
+                </div>
+            </div>
+            
+            <!-- Credito Screen -->
+            <div id="screen-credito" class="screen">
+                <div class="saldo-display">
+                    <div class="saldo-label">Saldo actual</div>
+                    <div class="saldo-amount">$3,066.98</div>
+                </div>
+                
+                <div class="credito-options">
+                    <div class="credito-card" onclick="alert('Realizar pago')">
+                        <div class="credito-icon">💳</div>
+                        <div class="credito-title">Pagar</div>
+                        <div class="credito-desc">Realiza tu pago mensual</div>
+                    </div>
+                    
+                    <div class="credito-card" onclick="alert('Ver movimientos')">
+                        <div class="credito-icon">📊</div>
+                        <div class="credito-title">Movimientos</div>
+                        <div class="credito-desc">Consulta tu historial</div>
+                    </div>
+                    
+                    <div class="credito-card" onclick="alert('Estado de cuenta')">
+                        <div class="credito-icon">📄</div>
+                        <div class="credito-title">Estado de Cuenta</div>
+                        <div class="credito-desc">Descarga tu estado de cuenta</div>
+                    </div>
+                </div>
+                
+                <button class="btn-pagar">¡Urgente! Realiza tu pago</button>
+            </div>
+            
+            <!-- T1 Screen -->
+            <div id="screen-t1" class="screen">
+                <div class="t1-hero">
+                    <h2>T1 para tu Negocio</h2>
+                    <p>La plataforma completa para hacer crecer tu empresa</p>
+                </div>
+                
+                <div class="t1-features">
+                    <div class="t1-feature">
+                        <div class="t1-feature-icon">🛍️</div>
+                        <div class="t1-feature-content">
+                            <h3>Tienda en Línea</h3>
+                            <p>Crea tu e-commerce profesional en minutos</p>
+                        </div>
+                    </div>
+                    
+                    <div class="t1-feature">
+                        <div class="t1-feature-icon">📦</div>
+                        <div class="t1-feature-content">
+                            <h3>Gestión de Envíos</h3>
+                            <p>Logística integrada con las mejores paqueterías</p>
+                        </div>
+                    </div>
+                    
+                    <div class="t1-feature">
+                        <div class="t1-feature-icon">💰</div>
+                        <div class="t1-feature-content">
+                            <h3>Pagos Seguros</h3>
+                            <p>Acepta todas las formas de pago</p>
+                        </div>
+                    </div>
+                    
+                    <div class="t1-feature">
+                        <div class="t1-feature-icon">📈</div>
+                        <div class="t1-feature-content">
+                            <h3>Análisis y Reportes</h3>
+                            <p>Toma mejores decisiones con datos en tiempo real</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn-pagar" style="margin-top: 30px;" onclick="window.open('https://t1.com', '_blank')">
+                    Conocer más sobre T1
+                </button>
+            </div>
+            
+            <!-- Menu Screen -->
+            <div id="screen-menu" class="screen">
+                <ul class="menu-list">
+                    <li class="menu-item" onclick="showLoginModal()">Iniciar sesión</li>
+                    <li class="menu-item" onclick="showPedidos()">Mis pedidos</li>
+                    <li class="menu-item" onclick="showScreen('screen-credito')">Crédito</li>
+                    <li class="menu-item" onclick="alert('Facturación')">Facturación</li>
+                    <li class="menu-item" onclick="alert('Políticas')">Políticas</li>
+                </ul>
+            </div>
+            
+            <!-- Pedidos Screen (hidden by default, shown from menu) -->
+            <div id="screen-pedidos" class="screen">
+                <h2 style="margin-bottom: 20px;">Mis Pedidos</h2>
+                
+                <div class="pedido-card">
+                    <div class="pedido-header">
+                        <span class="pedido-numero">Pedido #12345</span>
+                        <span class="pedido-status">Entregado</span>
+                    </div>
+                    <div class="pedido-fecha">15 de enero, 2025</div>
+                </div>
+                
+                <div class="pedido-card">
+                    <div class="pedido-header">
+                        <span class="pedido-numero">Pedido #12344</span>
+                        <span class="pedido-status" style="color: #FF9800;">En camino</span>
+                    </div>
+                    <div class="pedido-fecha">10 de enero, 2025</div>
+                </div>
+                
+                <div class="pedido-card">
+                    <div class="pedido-header">
+                        <span class="pedido-numero">Pedido #12343</span>
+                        <span class="pedido-status">Entregado</span>
+                    </div>
+                    <div class="pedido-fecha">5 de enero, 2025</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="showScreen('screen-inicio')">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Inicio</div>
+            </div>
+            <div class="nav-item" onclick="showScreen('screen-credito')">
+                <div class="nav-icon">💳</div>
+                <div class="nav-label">Crédito</div>
+            </div>
+            <div class="nav-item" onclick="showScreen('screen-t1')">
+                <div class="nav-icon">🚀</div>
+                <div class="nav-label">T1</div>
+            </div>
+            <div class="nav-item" onclick="showScreen('screen-menu')">
+                <div class="nav-icon">☰</div>
+                <div class="nav-label">Menú</div>
+            </div>
+        </nav>
+    </div>
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Iniciar Sesión</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Correo electrónico</label>
+                    <input type="email" class="form-input" placeholder="tu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-login">Ingresar</button>
+                <button type="button" class="btn-close" onclick="closeLoginModal()">Cancelar</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Screen navigation
+        function showScreen(screenId) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Show selected screen
+            document.getElementById(screenId).classList.add('active');
+            
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach(nav => {
+                nav.classList.remove('active');
+            });
+            
+            // Set active nav based on screen
+            const navMap = {
+                'screen-inicio': 0,
+                'screen-credito': 1,
+                'screen-t1': 2,
+                'screen-menu': 3
+            };
+            
+            if (navMap[screenId] !== undefined) {
+                document.querySelectorAll('.nav-item')[navMap[screenId]].classList.add('active');
+            }
+            
+            // Scroll to top
+            document.querySelector('.app-content').scrollTop = 0;
+        }
+        
+        // Show pedidos from menu
+        function showPedidos() {
+            showScreen('screen-pedidos');
+        }
+        
+        // Login modal
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+        
+        function handleLogin(event) {
+            event.preventDefault();
+            alert('¡Bienvenido de vuelta!');
+            closeLoginModal();
+            // Here you would typically handle the actual login
+        }
+        
+        // Handle back button for pedidos screen
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add swipe gestures for mobile feel (optional)
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            document.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+            }, false);
+            
+            document.addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, false);
+            
+            function handleSwipe() {
+                // Swipe detection logic can be added here if needed
+            }
+        });
+        
+        // Prevent zoom on double tap
+        document.addEventListener('touchend', function(event) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+        
+        let lastTouchEnd = 0;
+    </script>
+</body>
+</html>

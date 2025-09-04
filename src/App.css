@@ -1,0 +1,599 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f5f5f5;
+    height: 100vh;
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+    background: white;
+    position: relative;
+}
+
+/* Header */
+.app-header {
+    background: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e0e0e0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.header-logo {
+    height: 32px;
+    width: auto;
+}
+
+.btn-ingresar {
+    background: #E60000;
+    color: white;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Content Area */
+.app-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-top: 65px;
+    padding-bottom: 70px; /* Space for nav only */
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    padding: 20px;
+    animation: fadeIn 0.3s;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Home Screen - Cards */
+.home-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 50%, #ffebeb 100%);
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.home-card-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    height: 50px;
+}
+
+.credit-icon {
+    width: 50px;
+    height: 30px;
+}
+
+.t1-logo {
+    height: 50px;
+    width: auto;
+}
+
+.shopping-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.shopping-btn {
+    flex: 1;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shopping-btn:hover {
+    border-color: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.shopping-btn-logo {
+    height: 40px;
+    width: auto;
+    max-width: 120px;
+    object-fit: contain;
+}
+
+.home-card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+.home-card-description {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.home-card-btn {
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    width: 100%;
+}
+
+.home-card-btn.primary {
+    background: #E60000;
+    color: white;
+}
+
+.home-card-btn.primary:hover {
+    background: #CC0000;
+}
+
+.home-card-btn.secondary {
+    background: transparent;
+    color: #000;
+    border: 1px solid #000;
+}
+
+.home-card-btn.secondary:hover {
+    background: #000;
+    color: white;
+}
+
+/* Menu Screen */
+.menu-list {
+    list-style: none;
+}
+
+.menu-item {
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 16px;
+    color: #333;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-item:hover {
+    background: #f5f5f5;
+}
+
+.menu-item:after {
+    content: '›';
+    color: #999;
+    font-size: 20px;
+}
+
+/* Pedidos Screen */
+.pedido-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.pedido-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.pedido-numero {
+    font-weight: 600;
+    color: #333;
+}
+
+.pedido-status {
+    color: #4CAF50;
+    font-size: 14px;
+}
+
+.pedido-fecha {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Credito Screen */
+.credito-options {
+    display: grid;
+    gap: 15px;
+}
+
+.credito-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.credito-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.credito-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+}
+
+.credito-icon-img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+.credito-title {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.credito-desc {
+    font-size: 14px;
+    color: #666;
+}
+
+.saldo-display {
+    background: #f8f8f8;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.saldo-label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.saldo-amount {
+    font-size: 36px;
+    font-weight: 600;
+    color: #E60000;
+}
+
+.btn-pagar {
+    background: #E60000;
+    color: white;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* T1 Screen */
+.t1-hero {
+    background: linear-gradient(135deg, #E60000 0%, #FF6B35 100%);
+    color: white;
+    padding: 40px 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.t1-hero h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.t1-hero p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.t1-features {
+    display: grid;
+    gap: 20px;
+}
+
+.t1-feature {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.t1-feature-icon {
+    width: 50px;
+    height: 50px;
+    background: #f0f0f0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.t1-feature-content h3 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.t1-feature-content p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.4;
+}
+
+.t1-services-title {
+    margin: 20px 0 15px 0;
+}
+
+.t1-services-title h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+}
+
+.t1-why-choose {
+    margin-top: 30px;
+    background: #f8f8f8;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.t1-why-choose h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.t1-benefits {
+    display: grid;
+    gap: 12px;
+}
+
+.t1-benefit {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.t1-benefit-title {
+    font-weight: 600;
+    color: #E60000;
+    font-size: 14px;
+}
+
+.t1-benefit span:last-child {
+    font-size: 13px;
+    color: #666;
+}
+
+
+/* Bottom Navigation */
+.bottom-nav {
+    background: white;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #333;
+    text-decoration: none;
+    position: relative;
+}
+
+.nav-item.active {
+    color: #333;
+}
+
+.nav-item:active {
+    transform: scale(0.95);
+}
+
+.nav-icon {
+    font-size: 24px;
+    margin-bottom: 4px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-logo {
+    height: 20px;
+    width: auto;
+    max-width: 24px;
+    object-fit: contain;
+    filter: brightness(0) opacity(0.8);
+    opacity: 1;
+    transition: all 0.3s;
+}
+
+.nav-item.active .nav-logo {
+    filter: brightness(0) opacity(0.8);
+    opacity: 1;
+}
+
+.nav-logo-svg {
+    height: 20px;
+    width: 20px;
+    fill: #333;
+    transition: all 0.3s;
+}
+
+.nav-item.active .nav-logo-svg {
+    fill: #333;
+}
+
+.nav-label {
+    font-size: 11px;
+}
+
+/* Modal for login */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 350px;
+    animation: slideUp 0.3s;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #666;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.btn-login {
+    background: #E60000;
+    color: white;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-close {
+    background: #f0f0f0;
+    color: #666;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Responsive for larger screens */
+@media (min-width: 481px) {
+    .app-container {
+        border-left: 1px solid #e0e0e0;
+        border-right: 1px solid #e0e0e0;
+    }
+}
